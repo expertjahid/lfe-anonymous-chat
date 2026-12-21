@@ -60,11 +60,38 @@ function onlineCount(room) {
   return n;
 }
 
+
+const ADMIN_PAGE = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LFE Admin</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;padding:24px;background:#f4f6f8;color:#17202a}main{max-width:420px;margin:40px auto;background:#fff;padding:24px;border-radius:16px}input,button{width:100%;padding:14px;font-size:16px;border-radius:10px;box-sizing:border-box}input{border:1px solid #ccd3da;margin:12px 0}button{border:0;background:#c0392b;color:#fff;font-weight:700}#msg{margin-top:14px}</style></head>
+<body><main><h1>LFE Admin</h1><p>Enter your admin key to delete <b>all chats</b> in every room. This cannot be undone.</p>
+<input id="key" type="password" placeholder="Admin key" autocomplete="current-password">
+<button id="clear">Delete all chats</button><p id="msg"></p></main>
+<script>
+document.getElementById('clear').onclick=async function(){
+  if(!confirm('Delete ALL chats in every room?'))return;
+  const r=await fetch('/api/admin/clear',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:document.getElementById('key').value})});
+  const d=await r.json().catch(()=>({}));
+  document.getElementById('msg').textContent=r.ok?'Done. All chats deleted. The site is fresh now.':(d.error||'Something went wrong.');
+};
+</script></body></html>`;
+
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
 
   if (url.pathname === '/' && req.method === 'GET') return send(res, 200, 'text/html; charset=utf-8', PAGE);
+
+
+  if (url.pathname === '/admin' && req.method === 'GET') return send(res, 200, 'text/html; charset=utf-8', ADMIN_PAGE);
+
+  if (url.pathname === '/api/admin/clear' && req.method === 'POST') {
+    const body = await readBody(req);
+    const key = process.env.ADMIN_KEY || '';
+    if (!key || String(body.key || '') !== key) return json(res, 403, { error: 'Wrong admin key.' });
+    ROOMS.forEach(r => { messages[r.id] = []; });
+    presence.clear();
+    return json(res, 200, { ok: true });
+  }
 
   if (url.pathname === '/api/rooms') {
     return json(res, 200, ROOMS.map(r => ({ ...r, online: onlineCount(r.id), lastId: messages[r.id].length ? messages[r.id][messages[r.id].length - 1].id : 0 })));
