@@ -6,20 +6,21 @@ const crypto = require('crypto');
 const PORT = process.env.PORT || 3000;
 
 const ROOMS = [
-  { id: 'main', name: 'Main Chat', sub: 'All venues together' },
-  { id: 'sylhet', name: 'Sylhet (FIVDB)', sub: 'Section 1' },
-  { id: 'cumilla', name: 'Cumilla BLC', sub: 'Section 2' },
-  { id: 'jashore', name: 'Jashore (RRF)', sub: 'Section 3' },
-  { id: 'dinajpur', name: 'Dinajpur (BLC)', sub: 'Section 4' },
-  { id: 'khulna', name: 'Khulna Ava Center', sub: 'Section 5 & 10' },
-  { id: 'manikganj', name: 'Manikganj (Proshikha)', sub: 'Section 6 & 12' },
-  { id: 'bogura', name: 'Bogura (TMSS)', sub: 'Section 7' },
-  { id: 'sreemangal', name: 'Sreemangal (BLC)', sub: 'Section 8' },
-  { id: 'rangpur', name: 'Rangpur TMSS', sub: 'Section 9' },
-  { id: 'rajshahi', name: 'Rajshahi (BLC)', sub: 'Section 11' },
-  { id: 'pabna', name: 'Pabna BLC', sub: 'Section 13' },
-  { id: 'tangail', name: 'Tangail Madhupur (BLC)', sub: 'Section 14' },
-  { id: 'mymensingh', name: 'Mymensingh (BLC)', sub: 'Section 15' },
+  { id: 'main', name: 'Main Chat', sub: 'All sections together' },
+  { id: 'section-1', name: 'Section 1', sub: 'Section 1 members' },
+  { id: 'section-2', name: 'Section 2', sub: 'Section 2 members' },
+  { id: 'section-3', name: 'Section 3', sub: 'Section 3 members' },
+  { id: 'section-4', name: 'Section 4', sub: 'Section 4 members' },
+  { id: 'section-5', name: 'Section 5', sub: 'Section 5 members' },
+  { id: 'section-6', name: 'Section 6', sub: 'Section 6 members' },
+  { id: 'section-7', name: 'Section 7', sub: 'Section 7 members' },
+  { id: 'section-8', name: 'Section 8', sub: 'Section 8 members' },
+  { id: 'section-9', name: 'Section 9', sub: 'Section 9 members' },
+  { id: 'section-10', name: 'Section 10', sub: 'Section 10 members' },
+  { id: 'section-11', name: 'Section 11', sub: 'Section 11 members' },
+  { id: 'section-12', name: 'Section 12', sub: 'Section 12 members' },
+  { id: 'section-13', name: 'Section 13', sub: 'Section 13 members' },
+  { id: 'section-14', name: 'Section 14', sub: 'Section 14 members' },
 ];
 const roomIds = new Set(ROOMS.map(r => r.id));
 const messages = {}; ROOMS.forEach(r => messages[r.id] = []);
@@ -151,7 +152,7 @@ button{cursor:pointer;border:0;border-radius:10px}
 #err{display:none;background:#7f1d1d;color:#fecaca;padding:10px 16px;font-size:14px;text-align:center}
 .rules{padding:8px 16px;font-size:12px;color:#94a3b8;text-align:center}
 </style></head><body>
-<header><h1>LFE Anonymous Chat</h1><p>Live Field Experience — venue group chats</p></header>
+<header><h1>LFE Anonymous Chat</h1><p>Live Field Experience — section group chats</p></header>
 <div class="banner">No sign-up needed — just pick a room and start chatting.</div>
 <div id="identity">You are <b id="myName">…</b><button id="newId">New identity</button></div>
 <div id="err"></div>
