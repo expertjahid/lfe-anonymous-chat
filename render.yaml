@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: lfe-anonymous-chat
+    runtime: node
+    plan: free
+    buildCommand: echo "No build needed"
+    startCommand: node server.js
