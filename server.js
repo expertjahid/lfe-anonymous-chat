@@ -9,9 +9,11 @@ const PORT = process.env.PORT || 3000;
 let ROOMS = [
   { id: 'main', name: 'Main Chat', sub: 'All sections together', locked: false },
 ];
-for (let i = 1; i <= 14; i++) {
-  ROOMS.push({ id: 'section-' + i, name: 'Section ' + i, sub: 'Section ' + i + ' members', locked: false });
-}
+const VENUES = ['Jashore (RRF)','Rangpur TMSS','Bogura RDA','Tangail Madhupur (BLC)','Sylhet (FIVDB)','Rajshahi (BLC)','Khulna Ava Center','Khulna Ava Center','Dinajpur (BLC)','Pabna BLC','Bogura TMSS','Manikganj (Proshikha)','Manikganj (Proshikha)','Manikganj (Proshikha)'];
+VENUES.forEach((venue, idx) => {
+  const i = idx + 1;
+  ROOMS.push({ id: 'section-' + i, name: 'Section ' + i + ' — ' + venue, sub: venue, locked: false });
+});
 const messages = {}; ROOMS.forEach(r => messages[r.id] = []);
 const MAX_PER_ROOM = 300;
 const presence = new Map(); // clientId -> {room, last}
